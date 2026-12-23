@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#06101a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Vesper">
+  <meta name="description" content="Take a 1930s coupe through the moonlit streets of Vesper. A rainy Art Deco night drive for keyboard and touch.">
+  <title>Vesper — Night Drive</title>
+  <link rel="icon" type="image/svg+xml" href="art/icon.svg">
+  <link rel="apple-touch-icon" href="art/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="leaf" x1="0" y1="0" x2=".21" y2="1">
+        <stop stop-color="#f9dfaf"/><stop offset=".44" stop-color="#fff0c9"/><stop offset="1" stop-color="#d3a666"/>
+      </linearGradient>
+      <symbol id="wings" viewBox="0 0 242 70">
+        <g fill="none" stroke="currentColor" stroke-width="1.45">
+          <path d="M87 17 121 65 155 17M99 12l22 41 22-41M107 9l14 33 14-33M121 1v29"/>
+          <path d="M103 30H2l8 5h96M109 39H20l7 4h85M115 47H41l10 4h67M118 55H73l12 3h32M139 30h101l-8 5h-96M133 39h89l-7 4h-85M127 47h74l-10 4h-67M124 55h45l-12 3h-32"/>
+        </g>
+        <path fill="currentColor" d="M121 5l6 19-6 14-6-14ZM90 22l31 38 31-38-31 47Z"/>
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8.5a5 5 0 0 1 0 7M18.75 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+      <symbol id="gear" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+      <symbol id="pad" viewBox="0 0 24 24"><path d="M8.8 6.5h6.4c3.5-1 5.3.7 6.1 4.1l1 5.4c.4 2.8-2 3.8-3.7 2.1l-2.8-3h-7.6l-2.8 3c-1.7 1.7-4.1.7-3.7-2.1l1-5.4c.8-3.4 2.6-5.1 6.1-4.1ZM5.4 10.8h4m-2-2v4M15.1 11.8h.1m2.1-2.1h.1"/></symbol>
+      <symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13" r="4.1"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3.5" stroke-linecap="butt"/></symbol>
+      <symbol id="arrow" viewBox="0 0 34 16"><path d="M1 8h31m-7-6 7 6-7 6"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="m14 4-8 8 8 8M6 12h15"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7" stroke-width="2"/></symbol>
+      <symbol id="music" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 8l12-2"/><ellipse cx="5.5" cy="17.8" rx="3.5" ry="2.7"/><ellipse cx="17.5" cy="15.8" rx="3.5" ry="2.7"/></symbol>
+      <symbol id="diamond" viewBox="0 0 24 24"><path d="M12 1 21 12 12 23 3 12Z"/><path d="M12 6 16 12 12 18 8 12Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="corner" viewBox="0 0 84 84">
+        <path d="M1 84V1h83M6 53V19h6V12h7V6h34M1 25 25 1M6 34V24L24 6h10" fill="none" stroke="currentColor" stroke-width="1"/>
+        <path d="M5 5h8l-8 8Z" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="game" aria-label="Vesper night drive">
+    <canvas id="world" aria-label="3D view of the city" hidden></canvas>
+    <section id="title" aria-label="Main menu">
+      <picture id="artwork">
+        <source media="(max-aspect-ratio: 5/9)" srcset="art/avenue-tall.webp">
+        <source media="(max-aspect-ratio: 1/1)" srcset="art/square.webp">
+        <img alt="" fetchpriority="high" src="art/avenue.webp">
+      </picture>
+      <canvas id="weather" aria-hidden="true"></canvas>
+      <div class="corners" aria-hidden="true">
+        <svg><use href="#corner"/></svg><svg><use href="#corner"/></svg><svg><use href="#corner"/></svg><svg><use href="#corner"/></svg>
+      </div>
+      <div class="masthead">
+        <svg class="crest" aria-hidden="true"><use href="#wings"/></svg>
+        <h1><span class="sr">Vesper</span>
+          <svg viewBox="0 0 612 120" class="wordmark" fill="url(#leaf)" aria-hidden="true">
+            <path d="M1 4h16l31 90L80 4h4L43 118h-3ZM114 4h66v4h-51v48h38v4h-38v52h51v4h-66Z"/>
+            <path d="M275 24c-7-13-17-19-31-19-13 0-23 8-23 20 0 15 12 20 30 28 20 9 31 17 31 34 0 19-16 32-38 32-16 0-30-7-38-21l4-2c8 13 18 19 34 19s26-9 26-22c0-14-12-21-31-29-18-8-30-16-30-33 0-18 16-30 35-30 15 0 28 7 35 21Z"/>
+            <path fill-rule="evenodd" d="M319 4h34c23 0 39 12 39 32 0 21-16 33-40 33h-18v47h-15Zm15 4v57h17c17 0 25-11 25-29 0-17-8-28-25-28Z"/>
+            <path d="M425 4h66v4h-51v48h38v4h-38v52h51v4h-66Z"/>
+            <path fill-rule="evenodd" d="M528 4h35c22 0 38 12 38 30 0 17-12 28-29 31l39 51h-19l-37-50h-12v50h-15Zm15 4v54h17c16 0 25-10 25-28 0-16-9-26-25-26Z"/>
+            <path d="M23 4 49 80M135 12v40m0 12v44m205-96v49M446 12v40m0 12v44m103-96v46m13 12 34 46" stroke="url(#leaf)" stroke-width="1.35" fill="none"/>
+          </svg>
+        </h1>
+        <div class="subtitle"><i></i><span>Night Drive</span><i></i></div>
+        <nav class="start-menu" aria-label="Play">
+          <button id="start" class="primary"><span>Start drive</span><svg class="icon"><use href="#arrow"/></svg></button>
+          <button class="text-button" data-open="controls"><svg class="icon"><use href="#pad"/></svg>Controls</button>
+        </nav>
+      </div>
+      <div class="title-footer">
+        <div class="audio-group">
+          <button class="text-button sound" aria-label="Mute sound" aria-pressed="true"><svg class="icon"><use href="#speaker"/></svg><span>Sound on</span></button>
+          <i></i>
+          <button class="icon-button" data-open="audio" title="Audio settings" aria-label="Audio settings"><svg class="icon"><use href="#gear"/></svg></button>
+        </div>
+        <button class="icon-button full" aria-label="Enter full screen" title="Full screen"><svg class="icon"><use href="#expand"/></svg></button>
+      </div>
+    </section>
+
+    <section id="hud" aria-label="Driving instruments" hidden>
+      <div id="location"><i></i><div><strong id="street"></strong><span id="district"></span></div></div>
+      <div class="tools">
+        <button class="round sound" aria-label="Mute sound" aria-pressed="true"><svg class="icon"><use href="#speaker"/></svg></button>
+        <button class="round" id="view" aria-label="Change camera" title="Camera (C)"><svg class="icon"><use href="#camera"/></svg></button>
+        <button class="round" id="hold" aria-label="Pause" title="Pause (Esc)"><svg class="icon"><use href="#pause"/></svg></button>
+      </div>
+      <button id="radar" data-open="map" aria-label="Open city map" title="City map (M)"><canvas width="400" height="400"></canvas></button>
+      <div id="destination" hidden><span id="target"></span><span id="distance"></span></div>
+      <div id="dial">
+        <svg viewBox="0 0 168 115" aria-hidden="true">
+          <path d="M8 85a76 76 0 0 1 152 0" stroke="currentColor" opacity=".55" stroke-width=".8" fill="none"/>
+          <path d="M17 85a67 67 0 0 1 134 0" stroke="#c4a16b" stroke-width="6" stroke-dasharray="1 3.2" opacity=".64" fill="none"/>
+          <path id="sweep" pathLength="100" d="M8 85a76 76 0 0 1 152 0" stroke="#f5cd85" stroke-width="2.8" stroke-dasharray="100" stroke-dashoffset="100" fill="none"/>
+          <path fill="currentColor" d="m6 85 3-3 3 3-3 3zm150 0 3-3 3 3-3 3z"/>
+        </svg>
+        <span id="speed">0</span><span id="unit">km/h</span>
+      </div>
+      <div id="message" role="status" aria-live="polite" hidden><small></small><strong></strong></div>
+      <div id="touch" aria-label="Drive controls">
+        <div class="rocker">
+          <button data-key="left" aria-label="Steer left"><svg class="icon"><use href="#chevron"/></svg></button>
+          <button data-key="right" aria-label="Steer right"><svg class="icon"><use href="#chevron"/></svg></button>
+        </div>
+        <button data-key="hand" aria-label="Handbrake"><svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="7"/><path d="M4.5 4.5a10.7 10.7 0 0 0 0 15M19.5 4.5a10.7 10.7 0 0 1 0 15M12 8.5v4.2M12 15.4v.2"/></svg></button>
+        <div class="rocker">
+          <button data-key="brake" aria-label="Brake and reverse"><svg class="icon"><use href="#chevron"/></svg></button>
+          <button data-key="gas" aria-label="Accelerate"><svg class="icon"><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <div id="loading" hidden role="status"><svg><use href="#wings"/></svg>Starting engine</div>
+    <div id="error" hidden role="alert">
+      <p id="errorMessage"></p><button class="primary" id="retry">Try again</button>
+    </div>
+  </main>
+  <dialog id="panel" aria-labelledby="heading">
+    <div class="panel-body">
+      <button id="previous" class="icon-button" aria-label="Back" hidden><svg class="icon"><use href="#back"/></svg></button>
+      <button id="dismiss" class="icon-button" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+      <svg class="crest"><use href="#wings"/></svg>
+      <h2 id="heading"></h2>
+      <section id="paused" hidden>
+        <button class="primary" id="resume">Resume<svg class="icon"><use href="#arrow"/></svg></button>
+        <button data-open="map">City map</button>
+        <button data-open="controls">Controls</button>
+        <button data-open="audio">Audio settings</button>
+        <button id="reset">Reset car</button>
+        <button class="full">Full screen</button>
+        <button id="home">Main menu</button>
+      </section>
+      <section id="controls" hidden>
+        <div class="tips keys">
+          <div>Accelerate<span><kbd>W</kbd><kbd>↑</kbd></span></div>
+          <div>Brake · Hold to reverse<span><kbd>S</kbd><kbd>↓</kbd></span></div>
+          <div>Steer<span><kbd>A</kbd><kbd>D</kbd><em>or</em><kbd>←</kbd><kbd>→</kbd></span></div>
+          <div>Handbrake<span><kbd>Space</kbd></span></div>
+          <div>Change view · Drag to look<span><kbd>C</kbd></span></div>
+          <div>City map<span><kbd>M</kbd></span></div>
+          <div>Reset car<span><kbd>R</kbd></span></div>
+          <div>Pause<span><kbd>Esc</kbd></span></div>
+        </div>
+        <div class="tips fingers">
+          <div>Steer with your left thumb<span><kbd>‹</kbd><kbd>›</kbd></span></div>
+          <div>Hold to accelerate<span><kbd>↑</kbd></span></div>
+          <div>Brake · Hold to reverse<span><kbd>↓</kbd></span></div>
+          <div>Handbrake<span><kbd>!</kbd></span></div>
+          <div>Change view · Drag to look<span><svg class="icon"><use href="#camera"/></svg></span></div>
+          <div>Open the map<span>Tap the compass</span></div>
+          <div>Reset car<span>Pause menu</span></div>
+        </div>
+        <p class="tip-note">Explore at your own pace. Choose a landmark on the city map to trace a route.</p>
+      </section>
+      <section id="audio" hidden>
+        <div class="audio-controls">
+          <button class="text-button sound" aria-pressed="true"><svg class="icon"><use href="#speaker"/></svg><span>Sound on</span></button>
+          <label>Music<input id="musicVolume" type="range" min="0" max="100" value="65"></label>
+          <label>Engine &amp; rain<input id="effectsVolume" type="range" min="0" max="100" value="65"></label>
+        </div>
+        <div class="record">
+          <span>Soundtrack</span>
+          <div id="stations" aria-label="Music selection">
+            <button data-song="nocturne" aria-pressed="true">Nocturne</button>
+            <button data-song="midnight" aria-pressed="false">Midnight</button>
+          </div>
+          <strong id="trackName" hidden></strong>
+          <button id="choose" class="text-button"><svg class="icon"><use href="#music"/></svg>Choose audio file</button>
+          <input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.aac" hidden>
+          <p id="audioHint" class="tip-note" role="status">Your file plays on this device for this session.</p>
+        </div>
+      </section>
+      <section id="map" hidden>
+        <div class="map-layout">
+          <canvas id="chart" width="920" height="920" aria-label="City map showing seven landmarks, north is up"></canvas>
+          <div class="map-options">
+            <p id="found"></p>
+            <div id="places"></div>
+            <button class="primary" id="navigate">Set route<svg class="icon"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <noscript>Enable JavaScript to drive through Vesper.</noscript>
+  <script src="src/drive.js"></script>
+  <script src="src/route.js"></script>
+  <script src="src/geometry.js"></script>
+  <script src="src/city.js"></script>
+  <script src="src/decor.js"></script>
+  <script src="src/coupe.js"></script>
+  <script src="src/shaders.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/instruments.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
